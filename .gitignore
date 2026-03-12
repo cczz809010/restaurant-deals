@@ -45,3 +45,4 @@ Thumbs.db
 # Uploads (optional, comment if you want to track uploads)
 static/uploads/*
 !static/uploads/.gitkeep
+app.log
