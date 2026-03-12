@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ '编辑' if restaurant else '添加' }}餐厅 - 餐厅折扣</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .admin-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f44336;
+            color: white;
+        }
+
+        .required {
+            color: #f44336;
+            margin-left: 3px;
+        }
+
+        .help-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <div class="admin-title">👨‍💼 后台管理系统</div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>{{ '编辑' if restaurant else '添加' }}餐厅信息</h1>
+                <p>请填写餐厅的详细信息</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">餐厅名称<span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required
+                           value="{{ restaurant.name if restaurant else '' }}"
+                           placeholder="例如：老北京涮羊肉">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cuisine">菜系<span class="required">*</span></label>
+                        <select id="cuisine" name="cuisine" required>
+                            {% for cuisine in cuisine_types %}
+                            {% if cuisine != '全部' %}
+                            <option value="{{ cuisine }}"
+                                    {{ 'selected' if restaurant and restaurant.cuisine == cuisine }}>
+                                {{ cuisine }}
+                            </option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="award">荣誉</label>
+                        <select id="award" name="award">
+                            {% for award in ['未评定', '入选餐厅', '米其林一星', '米其林二星', '米其林三星'] %}
+                            <option value="{{ award }}"
+                                    {{ 'selected' if restaurant and restaurant.award == award }}>
+                                {{ award }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="discount">折扣信息</label>
+                    <input type="text" id="discount" name="discount"
+                           value="{{ restaurant.discount if restaurant else '' }}"
+                           placeholder="例如：全场8折、满100减20">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">地址<span class="required">*</span></label>
+                    <input type="text" id="address" name="address" required
+                           value="{{ restaurant.address if restaurant else '' }}"
+                           placeholder="例如：北京市朝阳区三里屯路">
+                </div>
+
+                <div class="form-group">
+                    <label for="hours">营业时间</label>
+                    <input type="text" id="hours" name="hours"
+                           value="{{ restaurant.hours if restaurant else '' }}"
+                           placeholder="例如：周一至周日 10:00-22:00">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">联系电话</label>
+                    <input type="tel" id="phone" name="phone"
+                           value="{{ restaurant.phone if restaurant else '' }}"
+                           placeholder="例如：010-12345678">
+                </div>
+
+                <div class="form-group">
+                    <label for="child_policy">孩童政策</label>
+                    <textarea id="child_policy" name="child_policy"
+                              placeholder="例如：1.2米以下儿童免票、提供儿童座椅、有儿童菜单">{{ restaurant.child_policy if restaurant else '' }}</textarea>
+                    <p class="help-text">描述餐厅对儿童的服务政策和优惠</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="dress_code">服饰要求</label>
+                    <textarea id="dress_code" name="dress_code"
+                              placeholder="例如：男士请穿正装、女士请着礼服、禁止穿拖鞋和背心">{{ restaurant.dress_code if restaurant else '' }}</textarea>
+                    <p class="help-text">描述餐厅的着装要求（如：商务正装、休闲装等）</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="image_url">图片URL</label>
+                    <input type="url" id="image_url" name="image_url"
+                           value="{{ restaurant.image_url if restaurant else '' }}"
+                           placeholder="例如：https://example.com/image.jpg">
+                    <p class="help-text">或使用下面的上传按钮上传本地图片</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="image_file">本地上传</label>
+                    <input type="file" id="image_file" name="image_file"
+                           accept="image/png,image/jpeg,image/jpg,image/gif,image/webp">
+                    <p class="help-text">支持 png, jpg, jpeg, gif, webp 格式，最大 16MB</p>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="is_featured" name="is_featured"
+                           {{ 'checked' if restaurant and restaurant.is_featured else '' }}>
+                    <label for="is_featured" style="margin: 0;">设为推荐餐厅</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit">
+                        {{ '保存修改' if restaurant else '添加餐厅' }}
+                    </button>
+                    <a href="{{ url_for('admin') }}" class="btn btn-cancel">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 自动保存草稿到本地存储
+        const form = document.querySelector('form');
+        const fields = form.querySelectorAll('input, select');
+
+        // 恢复草稿
+        fields.forEach(field => {
+            const saved = localStorage.getItem(`draft_${field.name}`);
+            if (saved && !form.dataset.submitted) {
+                if (field.type === 'checkbox') {
+                    field.checked = JSON.parse(saved);
+                } else {
+                    field.value = saved;
+                }
+            }
+        });
+
+        // 保存草稿
+        fields.forEach(field => {
+            field.addEventListener('input', () => {
+                if (field.type === 'checkbox') {
+                    localStorage.setItem(`draft_${field.name}`, JSON.stringify(field.checked));
+                } else {
+                    localStorage.setItem(`draft_${field.name}`, field.value);
+                }
+            });
+        });
+
+        // 提交后清除草稿
+        form.addEventListener('submit', () => {
+            form.dataset.submitted = true;
+            fields.forEach(field => {
+                localStorage.removeItem(`draft_${field.name}`);
+            });
+        });
+    </script>
+</body>
+</html>

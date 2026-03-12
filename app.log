@@ -1,0 +1,116 @@
+✅ 数据库初始化完成
+
+============================================================
+  🍽️  餐厅折扣信息网站
+============================================================
+  前台: http://localhost:5050
+  后台: http://localhost:5050/admin
+  管理员账号: admin / admin123
+============================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5050
+ * Running on http://192.168.31.27:5050
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 102-299-738
+127.0.0.1 - - [12/Mar/2026 21:47:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:47:33] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [12/Mar/2026 21:48:06] "[32mGET /admin HTTP/1.1[0m" 302 -
+127.0.0.1 - - [12/Mar/2026 21:48:06] "GET /admin/login HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:48:06] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [12/Mar/2026 21:48:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:48:17] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:48:39] "[32mPOST /admin/login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [12/Mar/2026 21:48:39] "GET /admin HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:48:44] "GET /admin/restaurant/new HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:50:27] "[32mGET /admin HTTP/1.1[0m" 302 -
+127.0.0.1 - - [12/Mar/2026 21:50:27] "GET /admin/login HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:50:27] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [12/Mar/2026 21:50:35] "[32mPOST /admin/login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [12/Mar/2026 21:50:35] "GET /admin HTTP/1.1" 200 -
+127.0.0.1 - - [12/Mar/2026 21:50:41] "GET /admin/restaurant/new HTTP/1.1" 200 -
+ * Detected change in '/Users/mumu/CodeBuddy/Claw/restaurant-deals/app.py', reloading
+✅ 数据库初始化完成
+
+============================================================
+  🍽️  餐厅折扣信息网站
+============================================================
+  前台: http://localhost:5050
+  后台: http://localhost:5050/admin
+  管理员账号: admin / admin123
+============================================================
+
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 102-299-738
+ * Detected change in '/Users/mumu/CodeBuddy/Claw/restaurant-deals/app.py', reloading
+✅ 数据库初始化完成
+
+============================================================
+  🍽️  餐厅折扣信息网站
+============================================================
+  前台: http://localhost:5050
+  后台: http://localhost:5050/admin
+  管理员账号: admin / admin123
+============================================================
+
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 102-299-738
+ * Detected change in '/Users/mumu/CodeBuddy/Claw/restaurant-deals/app.py', reloading
+✅ 数据库初始化完成
+
+============================================================
+  🍽️  餐厅折扣信息网站
+============================================================
+  前台: http://localhost:5050
+  后台: http://localhost:5050/admin
+  管理员账号: admin / admin123
+============================================================
+
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 102-299-738
+ * Detected change in '/Users/mumu/CodeBuddy/Claw/restaurant-deals/app.py', reloading
+✅ 数据库初始化完成
+
+============================================================
+  🍽️  餐厅折扣信息网站
+============================================================
+  前台: http://localhost:5050
+  后台: http://localhost:5050/admin
+  管理员账号: admin / admin123
+============================================================
+
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 102-299-738
+ * Detected change in '/Users/mumu/CodeBuddy/Claw/restaurant-deals/app.py', reloading
+✅ 数据库初始化完成
+
+============================================================
+  🍽️  餐厅折扣信息网站
+============================================================
+  前台: http://localhost:5050
+  后台: http://localhost:5050/admin
+  管理员账号: admin / admin123
+============================================================
+
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 102-299-738
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:277: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-242_b3_i'}
+  warnings.warn(
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:277: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-8hjx4q43'}
+  warnings.warn(
